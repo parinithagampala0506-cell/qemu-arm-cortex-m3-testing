@@ -1,0 +1,5 @@
+fw.elf
+fw.map
+__pycache__/
+.pytest_cache/
+*.pyc
