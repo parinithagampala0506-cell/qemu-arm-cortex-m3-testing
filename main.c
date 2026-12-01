@@ -84,7 +84,8 @@ int main(void)
     uart_init();
     print("BOOT\n");
 
-    report("uart", 1);
+    int uart_ok = ((UART_CTL & 0x301U) == 0x301U) && (UART_IBRD == 6U) && (UART_FBRD == 33U) && (UART_LCRH == 0x60U);
+    report("uart", uart_ok);
 
 volatile uint32_t memory[4];
 int memory_ok = 1;

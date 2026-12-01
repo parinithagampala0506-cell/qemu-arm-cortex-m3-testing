@@ -4,7 +4,8 @@
 
 Platform: QEMU lm3s6965evb
 Processor: ARM Cortex-M3
-Test framework: pytest
+Compiler: ARM GCC 14.2.1
+Test framework: pytest 9.0.2
 
 | Test | Result |
 |---|---|
@@ -14,38 +15,54 @@ Test framework: pytest
 | SysTick | PASS |
 | HardFault | PASS |
 
-Total tests: 5
+Firmware functional tests: 5
 Passed: 5
 Failed: 0
-Execution time: 3.03 seconds
+
+Host-side transcript validator:
+Valid transcript test: PASS
+Malformed transcript rejection tests: 6/6 PASS
+
+Combined pytest suite: 12 passed in 0.11 seconds
+Note: Combined suite time includes host-side validator tests.
 
 ## 2. Repeatability Experiment
 
 Number of runs: 20
 Runs reaching DONE: 20
+All five PASS markers present in every run: True
 Identical normalized UART output: True
 
-Minimum host execution time: 0.039961 seconds
-Maximum host execution time: 0.067237 seconds
-Average host execution time: 0.051390 seconds
-Standard deviation: 0.007967 seconds
+Minimum host execution time: 0.040778 seconds
+Maximum host execution time: 0.070942 seconds
+Mean host execution time: 0.051721 seconds
+Median host execution time: 0.051700 seconds
+Sample standard deviation: 0.009368 seconds
+Coefficient of variation: 18.11%
 
-Note: These are host-side execution times, not
-Cortex-M cycle-accurate timing measurements.
+95% confidence interval for mean:
+0.047337 to 0.056106 seconds
+
+Note: These are host-side QEMU launch-to-DONE times,
+not Cortex-M cycle-accurate timing measurements.
 
 ## 3. Seeded Defect Detection
 
 | Defect | Detection test | Result |
 |---|---|---|
 | BUG 1: Memory initialization defect | Memory | Detected |
-| BUG 2: State transition defect | State machine | Detected |
-| BUG 3: SysTick interrupt defect | SysTick | Detected |
-| BUG 4: SysTick reload defect | SysTick | Detected |
-| BUG 5: Missing HardFault trigger | HardFault | Detected |
+| BUG 2: Incorrect state transition | State machine | Detected |
+| BUG 3: SysTick interrupt disabled | SysTick | Detected |
+| BUG 4: Excessively long SysTick reload | SysTick | Detected |
+| BUG 5: HardFault trigger omitted | HardFault | Detected |
+| BUG 6: Incorrect UART integer baud-rate divisor | UART | Detected |
 
-Total seeded defects: 5
-Detected defects: 5
+Total seeded defects evaluated: 6
+Detected defects: 6
 Detection rate: 100%
 
-The detection rate applies only to the five seeded defects
-evaluated in this experiment.
+An additional UART-disable injection was unsuccessful
+and excluded from the detection count.
+
+The detection rate applies only to the six successfully
+detected seeded defects evaluated in this experiment.

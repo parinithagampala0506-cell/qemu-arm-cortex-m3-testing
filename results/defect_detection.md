@@ -2,7 +2,7 @@
 
 Platform: QEMU lm3s6965evb
 Processor: ARM Cortex-M3
-Build configurations: BUG=1 through BUG=5
+Build configurations: BUG=1 through BUG=6
 
 | Configuration | Seeded defect | Expected failing test | Actual result |
 |---|---|---|---|
@@ -11,11 +11,19 @@ Build configurations: BUG=1 through BUG=5
 | BUG=3 | SysTick interrupt disabled | SysTick | Detected |
 | BUG=4 | Excessively long SysTick reload | SysTick | Detected |
 | BUG=5 | HardFault trigger omitted | HardFault | Detected |
+| BUG=6 | Incorrect UART integer baud-rate divisor | UART | Detected |
 
-Each experiment produced one failing target test and four passing tests.
+Each successful defect experiment produced one failing target test
+and four passing tests.
 
-Total seeded defects: 5
-Detected seeded defects: 5
-Detection rate: 5/5 = 100%
+Total seeded defects evaluated: 6
+Detected seeded defects: 6
+Detection rate: 6/6 = 100%
 
-This result is limited to the five seeded defects evaluated.
+Additional unsuccessful injection:
+An attempt to disable UART using the UART control register did not
+produce an observable failure in QEMU. It was excluded from the
+successful defect-detection count.
+
+This result is limited to the six successfully detected seeded
+defects evaluated in this experiment.
