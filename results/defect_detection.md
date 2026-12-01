@@ -20,10 +20,15 @@ Total seeded defects evaluated: 6
 Detected seeded defects: 6
 Detection rate: 6/6 = 100%
 
-Additional unsuccessful injection:
-An attempt to disable UART using the UART control register did not
-produce an observable failure in QEMU. It was excluded from the
+Additional unsuccessful injection attempts:
+
+1. An attempt to disable UART using the UART control register
+   did not produce an observable failure in QEMU.
+2. BUG=7 initialized the SysTick counter to one but did not
+   cause the SysTick test to fail.
+
+Both unsuccessful attempts were excluded from the
 successful defect-detection count.
 
-This result is limited to the six successfully detected seeded
-defects evaluated in this experiment.
+This result is limited to the six successfully detected
+seeded defects evaluated in this experiment.

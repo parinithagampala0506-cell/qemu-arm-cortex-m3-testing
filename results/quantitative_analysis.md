@@ -8,19 +8,18 @@ QEMU on the lm3s6965evb ARM Cortex-M3 emulation platform.
 | Metric | Measured value |
 |---|---:|
 | Number of runs | 20 |
-| Minimum execution time | 0.040777647 s |
-| Maximum execution time | 0.070942195 s |
-| Mean execution time | 0.051721287 s |
-| Median execution time | 0.051700107 s |
-| Sample standard deviation | 0.009367819 s |
-| Coefficient of variation | 18.11% |
-| 95% confidence interval | 0.047337063–0.056105510 s |
+| Minimum execution time | 0.042208 s |
+| Maximum execution time | 0.096528 s |
+| Mean execution time | 0.054167 s |
+| Median execution time | 0.051684 s |
+| Sample standard deviation | 0.011419 s |
+| Coefficient of variation | 21.08% |
+| 95% confidence interval | 0.048822–0.059511 s |
 | Unique UART output hashes | 1 |
 | Identical UART output | Yes |
 
-All 20 recorded runs reached the DONE marker and produced
-identical normalized UART output, according to the
-repeatability experiment records.
+All 20 runs reached the DONE marker and produced
+identical normalized UART output.
 
 The execution-time measurements represent host-side QEMU
 launch-to-completion time. They do not represent
@@ -43,11 +42,11 @@ Total successful seeded defect experiments: 6
 Observed detection rate: 100%
 
 The observed detection rate applies only to the six
-successfully detected seeded defects in this experiment.
-It is not a measure of detection performance for all
-possible embedded software defects.
+successfully detected seeded defects. It is not a measure
+of detection performance for all possible embedded
+software defects.
 
-Two additional injection attempts were not detected:
+Two additional injection attempts were unsuccessful:
 the UART-control-register disable attempt and BUG 7,
 which initialized the SysTick counter to one. Neither
 was included in the successful detection count.
@@ -55,9 +54,9 @@ was included in the successful detection count.
 ## 3. Interpretation
 
 The repeatability experiment demonstrates consistent
-UART output across repeated QEMU executions. The
-variation in execution time indicates that host-side
-execution duration is not constant.
+UART output across 20 repeated QEMU executions.
+The variation in execution time indicates that
+host-side execution duration is not constant.
 
 The seeded defect experiments demonstrate that the
 implemented functional checks detected six specific

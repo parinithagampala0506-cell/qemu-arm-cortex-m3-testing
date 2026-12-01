@@ -97,7 +97,7 @@ The baseline firmware was built using `BUG=0` and executed in QEMU.
 | Host-side validator tests | 7 passed |
 | Combined pytest suite | 12 passed |
 
-The combined pytest result includes firmware tests and host-side transcript-validator tests. The recorded combined test-suite duration was 0.15 seconds.
+The combined pytest result includes firmware tests and host-side transcript-validator tests. The recorded combined test-suite duration was 0.26 seconds.
 
 ### 7.2 Repeatability Experiment
 
@@ -109,13 +109,13 @@ Twenty independent QEMU executions were performed.
 | Runs reaching DONE | 20 |
 | Identical normalized UART output | Yes |
 | Unique UART output hashes | 1 |
-| Minimum host-side execution time | 0.040777647 s |
-| Maximum host-side execution time | 0.070942195 s |
-| Mean host-side execution time | 0.051721287 s |
-| Median host-side execution time | 0.051700107 s |
-| Sample standard deviation | 0.009367819 s |
-| Coefficient of variation | 18.11% |
-| 95% confidence interval for mean | 0.047337063–0.056105510 s |
+| Minimum host-side execution time | 0.042208 s |
+| Maximum host-side execution time | 0.096528 s |
+| Mean host-side execution time | 0.054167 s |
+| Median host-side execution time | 0.051684 s |
+| Sample standard deviation | 0.011419 s |
+| Coefficient of variation | 21.08% |
+| 95% confidence interval for mean | 0.048822–0.059511 s |
 
 All 20 runs produced identical normalized UART output and reached the DONE marker.
 

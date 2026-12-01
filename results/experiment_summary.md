@@ -23,7 +23,7 @@ Host-side transcript validator:
 Valid transcript test: PASS
 Malformed transcript rejection tests: 6/6 PASS
 
-Combined pytest suite: 12 passed in 0.11 seconds
+Combined pytest suite: 12 passed in 0.26 seconds
 Note: Combined suite time includes host-side validator tests.
 
 ## 2. Repeatability Experiment
@@ -33,15 +33,15 @@ Runs reaching DONE: 20
 All five PASS markers present in every run: True
 Identical normalized UART output: True
 
-Minimum host execution time: 0.040778 seconds
-Maximum host execution time: 0.070942 seconds
-Mean host execution time: 0.051721 seconds
-Median host execution time: 0.051700 seconds
-Sample standard deviation: 0.009368 seconds
-Coefficient of variation: 18.11%
+Minimum host execution time: 0.042208 seconds
+Maximum host execution time: 0.096528 seconds
+Mean host execution time: 0.054167 seconds
+Median host execution time: 0.051684 seconds
+Sample standard deviation: 0.011419 seconds
+Coefficient of variation: 21.08%
 
 95% confidence interval for mean:
-0.047337 to 0.056106 seconds
+0.048822 to 0.059511 seconds
 
 Note: These are host-side QEMU launch-to-DONE times,
 not Cortex-M cycle-accurate timing measurements.
@@ -57,12 +57,15 @@ not Cortex-M cycle-accurate timing measurements.
 | BUG 5: HardFault trigger omitted | HardFault | Detected |
 | BUG 6: Incorrect UART integer baud-rate divisor | UART | Detected |
 
-Total seeded defects evaluated: 6
+Total seeded defects evaluated successfully: 6
 Detected defects: 6
 Detection rate: 100%
 
-An additional UART-disable injection was unsuccessful
-and excluded from the detection count.
+Two additional injection attempts were unsuccessful:
+- UART control-register disable attempt.
+- BUG 7: SysTick counter initialized to one.
+
+Both were excluded from the detection calculation.
 
 The detection rate applies only to the six successfully
 detected seeded defects evaluated in this experiment.
