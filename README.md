@@ -105,3 +105,11 @@ Results apply to the evaluated firmware and the QEMU lm3s6965evb virtual platfor
 ## Conclusion
 
 The experiments demonstrate functional firmware testing in QEMU, repeatable normalized UART output across 20 executions, and detection of all five evaluated seeded defects.
+
+## Project Links
+
+- **GitHub Repository:** https://github.com/parinithagampala0506-cell/qemu-arm-cortex-m3-testing
+- **Zenodo Archive:** https://doi.org/10.5281/zenodo.24692422
+
+The source code and project documentation are available on GitHub.
+The archived research project is available through Zenodo.
