@@ -2,33 +2,39 @@
 
 Platform: QEMU lm3s6965evb
 Processor: ARM Cortex-M3
-Build configurations: BUG=1 through BUG=6
 
-| Configuration | Seeded defect | Expected failing test | Actual result |
-|---|---|---|---|
-| BUG=1 | Memory initialization defect | Memory | Detected |
-| BUG=2 | Incorrect state transition | State machine | Detected |
-| BUG=3 | SysTick interrupt disabled | SysTick | Detected |
-| BUG=4 | Excessively long SysTick reload | SysTick | Detected |
-| BUG=5 | HardFault trigger omitted | HardFault | Detected |
-| BUG=6 | Incorrect UART integer baud-rate divisor | UART | Detected |
+## Current firmware defect configurations
 
-Each successful defect experiment produced one failing target test
-and four passing tests.
+The current firmware source contains BUG=1 through BUG=5.
 
-Total seeded defects evaluated: 6
-Detected seeded defects: 6
-Detection rate: 6/6 = 100%
+| Configuration | Seeded defect | Intended test |
+|---|---|---|
+| BUG=1 | Memory initialization defect | Memory |
+| BUG=2 | Incorrect state transition | State machine |
+| BUG=3 | SysTick interrupt disabled | SysTick |
+| BUG=4 | Excessively long SysTick reload | SysTick |
+| BUG=5 | HardFault trigger omitted | HardFault |
 
-Additional unsuccessful injection attempts:
+## Experimental provenance
 
-1. An attempt to disable UART using the UART control register
-   did not produce an observable failure in QEMU.
-2. BUG=7 initialized the SysTick counter to one but did not
-   cause the SysTick test to fail.
+The five historical defect captures were produced using the v1.0.0
+experimental setup. They were not rerun using the current v1.0.1
+test harness. The current repository therefore does not report a
+v1.0.1 defect-detection rate based on those historical captures.
 
-Both unsuccessful attempts were excluded from the
-successful defect-detection count.
+The current test harness validates the complete expected transcript
+during fixture setup. A defect transcript can therefore cause
+fixture setup to fail rather than produce the historical
+one-failed/four-passed test outcome.
 
-This result is limited to the six successfully detected
-seeded defects evaluated in this experiment.
+## Additional unsuccessful injection attempts
+
+1. An attempt to disable UART using the UART control register did
+   not produce an observable failure in the earlier QEMU experiment.
+   This behaviour requires a controlled rerun before its cause can
+   be established.
+2. BUG=7 initialized the SysTick counter to one but did not cause
+   the earlier SysTick test to fail.
+
+These unsuccessful attempts are not counted as detected defects.
+No detection-rate claim is made for the current v1.0.1 harness.

@@ -28,28 +28,25 @@ hardware performance.
 
 ## 2. Seeded Defect Detection Analysis
 
-| Defect | Test category | Outcome |
-|---|---|---|
-| Memory initialization defect | Memory | Detected |
-| Incorrect state transition | State machine | Detected |
-| SysTick interrupt disabled | SysTick | Detected |
-| Excessively long SysTick reload | SysTick | Detected |
-| HardFault trigger omitted | HardFault | Detected |
-| Incorrect UART integer divisor | UART | Detected |
+The current firmware source contains five seeded defect configurations:
 
-Successfully detected seeded defects: 6
-Total successful seeded defect experiments: 6
-Observed detection rate: 100%
+| Defect | Test category |
+|---|---|
+| Memory initialization defect | Memory |
+| Incorrect state transition | State machine |
+| SysTick interrupt disabled | SysTick |
+| Excessively long SysTick reload | SysTick |
+| HardFault trigger omitted | HardFault |
 
-The observed detection rate applies only to the six
-successfully detected seeded defects. It is not a measure
-of detection performance for all possible embedded
-software defects.
+The five historical defect captures were produced using the v1.0.0
+experimental setup. They were not rerun using the current v1.0.1
+test harness. Therefore, no v1.0.1 detection rate is calculated
+from those historical captures.
 
-Two additional injection attempts were unsuccessful:
-the UART-control-register disable attempt and BUG 7,
-which initialized the SysTick counter to one. Neither
-was included in the successful detection count.
+Two additional injection attempts were unsuccessful: the
+UART-control-register disable attempt and BUG 7, which initialized
+the SysTick counter to one. The UART-disable behaviour requires
+a controlled rerun before its cause can be established.
 
 ## 3. Interpretation
 
@@ -58,11 +55,11 @@ UART output across 20 repeated QEMU executions.
 The variation in execution time indicates that
 host-side execution duration is not constant.
 
-The seeded defect experiments demonstrate that the
-implemented functional checks detected six specific
-faults affecting memory initialization, state transitions,
-SysTick configuration, HardFault triggering, and UART
-configuration.
+The current firmware contains five seeded defect configurations.
+Historical captures for these defects belong to the v1.0.0
+experimental setup and were not rerun using the current v1.0.1
+test harness. They are therefore not presented as a detection-rate
+result for v1.0.1.
 
 The host-side transcript validator checks marker
 presence, ordering, uniqueness, and completion. It does
@@ -75,8 +72,9 @@ every peripheral operation.
    physical ARM Cortex-M hardware.
 2. The measured execution times depend on the host
    environment and are not hardware timing guarantees.
-3. Only six successfully detected seeded defects are
-   included in the detection-rate calculation.
+3. No v1.0.1 seeded-defect detection rate is reported because
+   the historical captures were not rerun using the current
+   test harness.
 4. The tested defect set is limited and does not
    represent every possible embedded software fault.
 5. UART validation checks configuration register values;

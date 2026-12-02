@@ -48,24 +48,24 @@ not Cortex-M cycle-accurate timing measurements.
 
 ## 3. Seeded Defect Detection
 
-| Defect | Detection test | Result |
-|---|---|---|
-| BUG 1: Memory initialization defect | Memory | Detected |
-| BUG 2: Incorrect state transition | State machine | Detected |
-| BUG 3: SysTick interrupt disabled | SysTick | Detected |
-| BUG 4: Excessively long SysTick reload | SysTick | Detected |
-| BUG 5: HardFault trigger omitted | HardFault | Detected |
-| BUG 6: Incorrect UART integer baud-rate divisor | UART | Detected |
+The current firmware source contains five seeded defect configurations:
 
-Total seeded defects evaluated successfully: 6
-Detected defects: 6
-Detection rate: 100%
+| Defect | Intended detection test |
+|---|---|
+| BUG 1: Memory initialization defect | Memory |
+| BUG 2: Incorrect state transition | State machine |
+| BUG 3: SysTick interrupt disabled | SysTick |
+| BUG 4: Excessively long SysTick reload | SysTick |
+| BUG 5: HardFault trigger omitted | HardFault |
+
+The five historical defect captures were produced using the v1.0.0
+experimental setup. They were not rerun using the current v1.0.1
+test harness. Consequently, this summary does not claim a
+v1.0.1 defect-detection rate.
 
 Two additional injection attempts were unsuccessful:
 - UART control-register disable attempt.
 - BUG 7: SysTick counter initialized to one.
 
-Both were excluded from the detection calculation.
-
-The detection rate applies only to the six successfully
-detected seeded defects evaluated in this experiment.
+The UART-disable behaviour requires a controlled rerun before
+a conclusion about QEMU's UART model can be made.

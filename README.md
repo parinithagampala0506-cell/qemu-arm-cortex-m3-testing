@@ -123,28 +123,29 @@ These measurements represent host-side QEMU launch-to-completion time. They are 
 
 ### 7.3 Seeded Defect Detection
 
-Six successfully detected seeded defects were evaluated.
+The current firmware source contains five seeded defect configurations.
 
-| Configuration | Injected defect | Detecting test | Outcome |
-|---|---|---|---|
-| BUG=1 | Memory initialization defect | Memory | Detected |
-| BUG=2 | Incorrect state transition | State machine | Detected |
-| BUG=3 | SysTick interrupt disabled | SysTick | Detected |
-| BUG=4 | Excessively long SysTick reload | SysTick | Detected |
-| BUG=5 | HardFault trigger omitted | HardFault | Detected |
-| BUG=6 | Incorrect UART integer divisor | UART | Detected |
+| Configuration | Injected defect | Intended test |
+|---|---|---|
+| BUG=1 | Memory initialization defect | Memory |
+| BUG=2 | Incorrect state transition | State machine |
+| BUG=3 | SysTick interrupt disabled | SysTick |
+| BUG=4 | Excessively long SysTick reload | SysTick |
+| BUG=5 | HardFault trigger omitted | HardFault |
 
-- Successfully detected seeded defects: 6
-- Total successful seeded defect experiments: 6
-- Observed detection rate: 6/6 (100%)
+Historical terminal captures for these five defects were produced
+using the v1.0.0 experimental setup. They were not rerun using the
+current v1.0.1 test harness. Therefore, this repository does not
+claim a v1.0.1 defect-detection rate from those historical captures.
 
-Each successful defect experiment produced one failing target test while the other four functional tests passed.
-
-Two additional injection attempts were unsuccessful and excluded from the detection calculation:
+Two additional injection attempts were unsuccessful:
 - An attempt to disable UART through the UART control register.
-- BUG=7, which initialized the SysTick counter to one but did not cause the test to fail.
+- An attempt to initialize the SysTick counter to one (BUG=7).
 
-The observed detection rate applies only to the six successfully detected seeded defects. It does not represent detection performance for all possible embedded software defects.
+These unsuccessful attempts are retained as observations and are
+not counted as successfully detected defects. The UART-disable
+behaviour requires a controlled rerun before drawing conclusions
+about QEMU's peripheral model.
 
 ## 8. Build and Run Instructions
 
@@ -231,7 +232,7 @@ Results apply to the evaluated firmware and the QEMU `lm3s6965evb` virtual platf
 
 The experiments demonstrate a QEMU-based approach for functional testing of bare-metal ARM Cortex-M3 firmware without physical development hardware.
 
-The baseline firmware passed all five implemented functional checks. Twenty independent executions produced identical normalized UART output. The implemented tests detected six successfully evaluated seeded defects.
+The baseline firmware passed all five implemented functional checks. Twenty independent executions produced identical normalized UART output. Five seeded defect configurations are present in the firmware; historical captures are documented separately and were not rerun with the current v1.0.1 harness.
 
 The results provide experimental evidence for the usefulness of QEMU in this specific hardware-independent firmware testing workflow, subject to the stated limitations.
 
