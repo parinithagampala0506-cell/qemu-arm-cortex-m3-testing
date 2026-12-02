@@ -24,40 +24,45 @@ def validate_transcript(transcript):
     assert lines.count("BOOT") == 1, "BOOT marker missing or duplicated"
     assert lines.count("DONE") == 1, "DONE marker missing or duplicated"
 
-    # Extract all test result markers.
+    # Accept either PASS or FAIL, but require exactly the five
+    # expected test markers in the correct order.
     markers = re.findall(
         r"TEST:([A-Za-z0-9_]+):(PASS|FAIL)",
         transcript
     )
 
-    expected = [(name, "PASS") for name in EXPECTED_TESTS]
+    received_names = [name for name, status in markers]
 
-    assert markers == expected, (
-        f"Unexpected test markers.\n"
-        f"Expected: {expected}\n"
-        f"Received: {markers}"
+    assert received_names == EXPECTED_TESTS, (
+        f"Unexpected test markers.\\n"
+        f"Expected: {EXPECTED_TESTS}\\n"
+        f"Received: {received_names}"
     )
 
-    # Verify ordering of the complete execution.
+    # Verify execution ordering.
     boot_position = lines.index("BOOT")
     done_position = lines.index("DONE")
 
-    assert boot_position < done_position, "BOOT must occur before DONE"
-
-    for name in EXPECTED_TESTS:
-        marker = f"TEST:{name}:PASS"
-        assert lines.count(marker) == 1, (
-            f"{marker} is missing or duplicated"
-        )
-
     marker_positions = [
-        lines.index(f"TEST:{name}:PASS")
+        next(
+            i for i, line in enumerate(lines)
+            if re.fullmatch(
+                rf"TEST:{name}:(PASS|FAIL)",
+                line
+            )
+        )
         for name in EXPECTED_TESTS
     ]
 
-    assert boot_position < marker_positions[0]
-    assert marker_positions == sorted(marker_positions)
-    assert marker_positions[-1] < done_position
+    assert boot_position < marker_positions[0], (
+        "BOOT must occur before test markers"
+    )
+    assert marker_positions == sorted(marker_positions), (
+        "Test markers are out of order"
+    )
+    assert marker_positions[-1] < done_position, (
+        "All test markers must occur before DONE"
+    )
 
     return True
 

@@ -1,4 +1,4 @@
-# Hardware-Independent Functional Testing of ARM Embedded Software Using QEMU
+# Hardware-Independent Functional Testing of ARM Cortex-M3 Embedded Software Using QEMU
 
 **Author:** G. Parinitha
 
@@ -76,7 +76,8 @@ The validator checks:
 - Presence of all expected test markers.
 - Correct marker order.
 - Absence of duplicate test markers.
-- Rejection of FAIL markers and incomplete transcripts.
+- Rejection of malformed, incomplete, duplicated, or out-of-order transcripts.
+- Acceptance of structurally valid transcripts containing either PASS or FAIL markers.
 
 The validator also has unit tests using valid and deliberately malformed transcripts.
 
@@ -86,18 +87,18 @@ The validator also has unit tests using valid and deliberately malformed transcr
 
 ### 7.1 Baseline Functional Testing
 
-The baseline firmware was built using `BUG=0` and executed in QEMU.
+The baseline firmware was rebuilt using `BUG=0` and executed in QEMU on 2026-12-02.
 
 | Measurement | Result |
 |---|---:|
 | Firmware functional tests | 5 |
 | Passed | 5 |
 | Failed | 0 |
-| QEMU launch-to-DONE time | 0.054993 seconds |
+| QEMU launch-to-DONE time | 0.065094 seconds |
 | Host-side validator tests | 7 passed |
-| Combined pytest suite | 12 passed |
+| Combined pytest suite | 12 passed in 0.12 seconds |
 
-The combined pytest result includes firmware tests and host-side transcript-validator tests. The recorded combined test-suite duration was 0.26 seconds.
+The combined pytest result includes five firmware tests and seven host-side transcript-validator tests.
 
 ### 7.2 Repeatability Experiment
 
@@ -134,9 +135,17 @@ The current firmware source contains five seeded defect configurations.
 | BUG=5 | HardFault trigger omitted | HardFault |
 
 Historical terminal captures for these five defects were produced
-using the v1.0.0 experimental setup. They were not rerun using the
-current v1.0.1 test harness. Therefore, this repository does not
-claim a v1.0.1 defect-detection rate from those historical captures.
+using the v1.0.0 experimental setup. They remain historical evidence
+and are not attributed to the v1.0.1 tag.
+
+A new controlled experiment was run on 2026-12-02 using the current
+working-tree firmware and updated pytest harness. All five seeded
+defects produced their expected FAIL markers, and the corresponding
+firmware tests failed while unaffected firmware tests passed.
+The observed result was 5 detected defects out of 5 tested
+configurations (100% for this specific seeded-defect set).
+See `results/seeded_defect_pytest_results.md` for the individual
+results and experimental qualifications.
 
 Two additional injection attempts were unsuccessful:
 - An attempt to disable UART through the UART control register.
@@ -146,6 +155,10 @@ These unsuccessful attempts are retained as observations and are
 not counted as successfully detected defects. The UART-disable
 behaviour requires a controlled rerun before drawing conclusions
 about QEMU's peripheral model.
+
+The new controlled experiment belongs to the current working-tree
+research state; it does not retroactively change the historical
+v1.0.0 or v1.0.1 releases.
 
 ## 8. Build and Run Instructions
 
@@ -211,6 +224,7 @@ Always clean before changing the BUG configuration so that the firmware is rebui
 | `test_validator.py` | Host-side transcript validator unit tests |
 | `repeat.py` | Repeatability experiment script |
 | `results/defect_detection.md` | Seeded defect experiment results |
+| `results/seeded_defect_pytest_results.md` | 2026-12-02 seeded-defect pytest results |
 | `results/experiment_summary.md` | Experimental summary |
 | `results/quantitative_analysis.md` | Quantitative analysis |
 | `results/repeatability_runs_v2.csv` | Individual repeatability run records |
@@ -232,7 +246,7 @@ Results apply to the evaluated firmware and the QEMU `lm3s6965evb` virtual platf
 
 The experiments demonstrate a QEMU-based approach for functional testing of bare-metal ARM Cortex-M3 firmware without physical development hardware.
 
-The baseline firmware passed all five implemented functional checks. Twenty independent executions produced identical normalized UART output. Five seeded defect configurations are present in the firmware; historical captures are documented separately and were not rerun with the current v1.0.1 harness.
+The baseline firmware passed all five implemented functional checks. Twenty independent executions produced identical normalized UART output. The 2026-12-02 working-tree experiment detected all five tested seeded defects. Historical release captures remain separately identified and are not retroactively attributed to v1.0.1.
 
 The results provide experimental evidence for the usefulness of QEMU in this specific hardware-independent firmware testing workflow, subject to the stated limitations.
 

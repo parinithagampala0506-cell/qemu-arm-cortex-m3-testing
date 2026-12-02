@@ -28,55 +28,62 @@ hardware performance.
 
 ## 2. Seeded Defect Detection Analysis
 
-The current firmware source contains five seeded defect configurations:
+A new controlled experiment was performed on 2026-12-02 using
+the current working-tree firmware and updated pytest harness.
 
-| Defect | Test category |
-|---|---|
-| Memory initialization defect | Memory |
-| Incorrect state transition | State machine |
-| SysTick interrupt disabled | SysTick |
-| Excessively long SysTick reload | SysTick |
-| HardFault trigger omitted | HardFault |
+| Configuration | Defect | Expected failing test | Observed result |
+|---|---|---|---|
+| BUG=1 | Memory initialization defect | memory | 4 passed, 1 failed |
+| BUG=2 | Incorrect state transition | statemachine | 4 passed, 1 failed |
+| BUG=3 | SysTick interrupt disabled | systick | 4 passed, 1 failed |
+| BUG=4 | Excessively long SysTick reload | systick | 4 passed, 1 failed |
+| BUG=5 | HardFault trigger omitted | hardfault | 4 passed, 1 failed |
 
-The five historical defect captures were produced using the v1.0.0
-experimental setup. They were not rerun using the current v1.0.1
-test harness. Therefore, no v1.0.1 detection rate is calculated
-from those historical captures.
+Five seeded defects were tested, and all five produced their
+expected FAIL marker and corresponding failing functional test.
 
-Two additional injection attempts were unsuccessful: the
-UART-control-register disable attempt and BUG 7, which initialized
-the SysTick counter to one. The UART-disable behaviour requires
-a controlled rerun before its cause can be established.
+Observed seeded-defect detection rate: 5/5 (100%).
 
-## 3. Interpretation
+This percentage applies only to the five specific seeded defects
+tested in this experiment. It is not a general mutation score and
+does not demonstrate detection of every possible firmware defect.
 
-The repeatability experiment demonstrates consistent
-UART output across 20 repeated QEMU executions.
-The variation in execution time indicates that
-host-side execution duration is not constant.
+The baseline BUG=0 configuration passed all five firmware tests.
+Seven host-side validator tests also passed, giving 12 passed
+tests in the combined baseline pytest run.
 
-The current firmware contains five seeded defect configurations.
-Historical captures for these defects belong to the v1.0.0
-experimental setup and were not rerun using the current v1.0.1
-test harness. They are therefore not presented as a detection-rate
-result for v1.0.1.
+## 3. Historical Results and Version Provenance
 
-The host-side transcript validator checks marker
-presence, ordering, uniqueness, and completion. It does
-not independently verify the internal correctness of
-every peripheral operation.
+The five historical defect captures were produced using the
+v1.0.0 experimental setup and were not rerun using the v1.0.1
+test harness. The 2026-12-02 experiment is a new working-tree
+experiment. It does not retroactively alter the v1.0.0 or v1.0.1
+tags, releases, or Zenodo records.
 
-## 4. Experimental Limitations
+Two earlier injection attempts were unsuccessful: the
+UART-control-register disable attempt and BUG=7, which initialized
+the SysTick counter to one. They are excluded from the 5/5 result.
 
-1. The experiments use QEMU emulation rather than
-   physical ARM Cortex-M hardware.
-2. The measured execution times depend on the host
-   environment and are not hardware timing guarantees.
-3. No v1.0.1 seeded-defect detection rate is reported because
-   the historical captures were not rerun using the current
-   test harness.
-4. The tested defect set is limited and does not
-   represent every possible embedded software fault.
-5. UART validation checks configuration register values;
-   it does not independently measure physical UART
-   baud-rate accuracy.
+## 4. Interpretation and Limitations
+
+The repeatability experiment demonstrates consistent UART output
+across 20 repeated QEMU executions. Host-side execution duration
+varied across those runs.
+
+The seeded-defect experiment demonstrates detection of the five
+specific injected defects under the tested firmware, QEMU platform,
+compiler settings, and test suite. It should not be generalized
+beyond those conditions.
+
+The host-side transcript validator checks marker presence,
+ordering, uniqueness, and completion. It does not independently
+verify the internal correctness of every peripheral operation.
+
+1. The experiments use QEMU emulation rather than physical ARM
+   Cortex-M hardware.
+2. The measured execution times depend on the host environment and
+   are not hardware timing guarantees.
+3. The tested defect set is limited and does not represent every
+   possible embedded software fault.
+4. UART validation checks configuration register values; it does
+   not independently measure physical UART baud-rate accuracy.

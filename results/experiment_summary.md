@@ -19,12 +19,9 @@ Firmware functional tests: 5
 Passed: 5
 Failed: 0
 
-Host-side transcript validator:
-Valid transcript test: PASS
-Malformed transcript rejection tests: 6/6 PASS
-
-Combined pytest suite: 12 passed in 0.26 seconds
-Note: Combined suite time includes host-side validator tests.
+Host-side transcript validator: 7 tests passed
+Combined baseline pytest suite: 12 passed in 0.12 seconds
+QEMU launch-to-DONE time in the latest baseline run: 0.065094 seconds
 
 ## 2. Repeatability Experiment
 
@@ -46,26 +43,38 @@ Coefficient of variation: 21.08%
 Note: These are host-side QEMU launch-to-DONE times,
 not Cortex-M cycle-accurate timing measurements.
 
-## 3. Seeded Defect Detection
+## 3. Seeded Defect Detection — 2026-12-02
 
-The current firmware source contains five seeded defect configurations:
+A controlled experiment was conducted using the current working-tree
+firmware and updated pytest harness.
 
-| Defect | Intended detection test |
-|---|---|
-| BUG 1: Memory initialization defect | Memory |
-| BUG 2: Incorrect state transition | State machine |
-| BUG 3: SysTick interrupt disabled | SysTick |
-| BUG 4: Excessively long SysTick reload | SysTick |
-| BUG 5: HardFault trigger omitted | HardFault |
+| Configuration | Defect | Observed firmware test result |
+|---|---|---|
+| BUG=1 | Memory initialization defect | 4 passed, 1 failed (memory) |
+| BUG=2 | Incorrect state transition | 4 passed, 1 failed (statemachine) |
+| BUG=3 | SysTick interrupt disabled | 4 passed, 1 failed (systick) |
+| BUG=4 | Excessively long SysTick reload | 4 passed, 1 failed (systick) |
+| BUG=5 | HardFault trigger omitted | 4 passed, 1 failed (hardfault) |
 
-The five historical defect captures were produced using the v1.0.0
-experimental setup. They were not rerun using the current v1.0.1
-test harness. Consequently, this summary does not claim a
-v1.0.1 defect-detection rate.
+Seeded defects tested: 5
+Seeded defects detected: 5
+Observed detection rate for this seeded-defect set: 100% (5/5)
 
-Two additional injection attempts were unsuccessful:
-- UART control-register disable attempt.
-- BUG 7: SysTick counter initialized to one.
+Each defect generated the expected FAIL marker. The corresponding
+functional test failed, while the four unaffected firmware tests
+passed. The host-side transcript validator accepted each
+structurally valid transcript.
 
-The UART-disable behaviour requires a controlled rerun before
-a conclusion about QEMU's UART model can be made.
+The baseline BUG=0 run passed all five firmware tests and all seven
+host-side validator tests, for 12 passed tests.
+
+The five historical defect captures from v1.0.0 remain separate.
+The new experiment was performed in the current working tree and
+does not retroactively change historical v1.0.0 or v1.0.1 releases.
+
+Two earlier unsuccessful injection attempts are excluded:
+the UART control-register disable attempt and BUG=7, which initialized
+the SysTick counter to one.
+
+See `seeded_defect_pytest_results.md` for the detailed run records
+and individual QEMU execution times.
