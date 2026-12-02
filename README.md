@@ -253,6 +253,6 @@ The results provide experimental evidence for the usefulness of QEMU in this spe
 ## 12. Project Links
 
 - **GitHub Repository:** https://github.com/parinithagampala0506-cell/qemu-arm-cortex-m3-testing
-- **Zenodo Archive:** https://doi.org/10.5281/zenodo.24692422
+- **Zenodo Archive:** https://doi.org/10.5281/zenodo.24692755
 
 The source code, experiment records, and documentation are available in the GitHub repository. The archived research project is available through Zenodo.
