@@ -1,7 +1,8 @@
 CC = arm-none-eabi-gcc
 BUG ?= 0
+OPT ?= -O0
 
-CFLAGS = -mcpu=cortex-m3 -mthumb -O0 -g \
+CFLAGS = -mcpu=cortex-m3 -mthumb $(OPT) -g \
          -ffreestanding -fno-builtin \
          -Wall -Wextra -DBUG=$(BUG)
 

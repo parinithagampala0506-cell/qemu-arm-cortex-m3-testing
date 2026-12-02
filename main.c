@@ -23,15 +23,50 @@
 #define STK_LOAD      REG32(0xE000E014)
 #define STK_VAL       REG32(0xE000E018)
 
+#define SCB_CFSR      REG32(0xE000ED28)
+#define SCB_HFSR      REG32(0xE000ED2C)
+
+
 volatile uint32_t ticks = 0;
 static void print(const char *s);
+
+static void print_hex(const char *label, uint32_t value)
+{
+    static const char digits[] = "0123456789ABCDEF";
+    print(label);
+
+    for (int shift = 28; shift >= 0; shift -= 4) {
+        char out[2] = { digits[(value >> shift) & 0xFU], '\0' };
+        print(out);
+    }
+
+    print("\n");
+}
+
+
+
 void SysTick_Handler(void)
 {
     ticks++;
 }
 void HardFault_Handler(void)
 {
-    print("TEST:hardfault:PASS\n");
+    uint32_t cfsr = SCB_CFSR;
+    uint32_t hfsr = SCB_HFSR;
+
+    print_hex("CFSR=0x", cfsr);
+    print_hex("HFSR=0x", hfsr);
+
+    int fault_ok =
+        ((cfsr & (1U << 16)) != 0U) &&
+        ((hfsr & (1U << 30)) != 0U);
+
+    if (fault_ok) {
+        print("TEST:hardfault:PASS\n");
+    } else {
+        print("TEST:hardfault:FAIL\n");
+    }
+
     print("DONE\n");
 
     while (1) {}
@@ -84,7 +119,15 @@ int main(void)
     uart_init();
     print("BOOT\n");
 
-    int uart_ok = ((UART_CTL & 0x301U) == 0x301U) && (UART_IBRD == 6U) && (UART_FBRD == 33U) && (UART_LCRH == 0x60U);
+    int uart_ok =
+        ((SYSCTL_RCGC1 & 0x01U) == 0x01U) &&
+        ((SYSCTL_RCGC2 & 0x01U) == 0x01U) &&
+        ((GPIO_AFSEL & 0x03U) == 0x03U) &&
+        ((GPIO_DEN & 0x03U) == 0x03U) &&
+        ((UART_CTL & 0x301U) == 0x301U) &&
+        (UART_IBRD == 6U) &&
+        (UART_FBRD == 33U) &&
+        (UART_LCRH == 0x60U);
     report("uart", uart_ok);
 
 volatile uint32_t memory[4];
@@ -110,12 +153,31 @@ for (int i = 0; i < 4; i++) {
 report("memory", memory_ok);
 
 int state = 0;
-state = 1;
+int state_ok = 1;
 
+/* Transition 1: IDLE (0) -> STARTED (1) */
+if (state == 0) {
+    state = 1;
+} else {
+    state_ok = 0;
+}
+
+/* Transition 2: STARTED (1) -> PROCESSING (2) */
 /* BUG 2: Introduce an incorrect state transition */
-state = (state == 1) ? (BUG == 2 ? 0 : 2) : 0;
+if (state == 1) {
+    state = (BUG == 2) ? 0 : 2;
+} else {
+    state_ok = 0;
+}
 
-report("statemachine", state == 2);
+/* Transition 3: PROCESSING (2) -> COMPLETE (3) */
+if (state == 2) {
+    state = 3;
+} else {
+    state_ok = 0;
+}
+
+report("statemachine", state_ok && state == 3);
 
 
 

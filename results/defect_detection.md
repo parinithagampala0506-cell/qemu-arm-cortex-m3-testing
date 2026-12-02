@@ -45,20 +45,25 @@ This is a result for this limited seeded-defect set. It is not a
 general mutation score and does not establish that all possible
 firmware defects can be detected.
 
-The baseline configuration BUG=0 passed all five firmware tests.
-The combined baseline run passed all 12 tests: five firmware tests
-and seven host-side validator tests.
+The baseline configuration BUG=0 passed all five firmware tests
+in a fresh run (5 passed in 0.10 seconds). The seven host-side
+validator tests also passed in a separate run (7 passed in 0.04
+seconds). These results were obtained in separate test runs, not
+one combined 12-test run.
 
-## Additional unsuccessful injection attempts
+## Additional injection experiments
 
-1. An attempt to disable UART using the UART control register did
-   not produce an observable failure in the earlier QEMU experiment.
-   This behaviour requires a controlled rerun before its cause can
-   be established.
+1. A controlled UART-disable experiment set UART_CTL to zero.
+   The firmware reported TEST:uart:FAIL, while the other four
+   functional tests passed. QEMU continued to display serial output
+   despite the disabled UART control configuration. This shows that
+   visible serial output alone does not establish correct UART
+   configuration. See results/uart_disable_investigation.md.
 2. BUG=7 initialized the SysTick counter to one but did not cause
    the earlier SysTick test to fail.
 
-These unsuccessful attempts are not included in the 5/5 result.
+The UART-disable investigation is separate from the five seeded defects.
+BUG=7 was unsuccessful and is excluded from the 5/5 result.
 
 ## Version and provenance note
 

@@ -98,7 +98,7 @@ The baseline firmware was rebuilt using `BUG=0` and executed in QEMU on 2026-12-
 | Host-side validator tests | 7 passed |
 | Combined pytest suite | 12 passed in 0.12 seconds |
 
-The combined pytest result includes five firmware tests and seven host-side transcript-validator tests.
+The earlier combined pytest run included five firmware tests and seven host-side transcript-validator tests. In a later fresh verification on 2026-12-02, the five firmware tests passed separately (0.10 seconds), and the seven validator tests passed separately (0.04 seconds).
 
 ### 7.2 Repeatability Experiment
 
@@ -147,14 +147,16 @@ configurations (100% for this specific seeded-defect set).
 See `results/seeded_defect_pytest_results.md` for the individual
 results and experimental qualifications.
 
-Two additional injection attempts were unsuccessful:
-- An attempt to disable UART through the UART control register.
-- An attempt to initialize the SysTick counter to one (BUG=7).
+Two additional injection experiments were conducted:
+- UART-disable experiment: setting UART_CTL to zero caused the
+  firmware register check to report TEST:uart:FAIL, although QEMU
+  continued to display serial output.
+- BUG=7 initialized the SysTick counter to one but did not cause
+  the SysTick test to fail.
 
-These unsuccessful attempts are retained as observations and are
-not counted as successfully detected defects. The UART-disable
-behaviour requires a controlled rerun before drawing conclusions
-about QEMU's peripheral model.
+The UART-disable investigation is separate from the five seeded
+defects. BUG=7 was unsuccessful and is excluded from the 5/5 result.
+See results/uart_disable_investigation.md.
 
 The new controlled experiment belongs to the current working-tree
 research state; it does not retroactively change the historical

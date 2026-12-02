@@ -20,8 +20,9 @@ Passed: 5
 Failed: 0
 
 Host-side transcript validator: 7 tests passed
-Combined baseline pytest suite: 12 passed in 0.12 seconds
-QEMU launch-to-DONE time in the latest baseline run: 0.065094 seconds
+Earlier combined baseline pytest suite: 12 passed in 0.12 seconds
+Later fresh verification on 2026-12-02: firmware tests 5 passed in 0.10 seconds; validator tests 7 passed in 0.04 seconds (separate runs).
+QEMU launch-to-DONE time recorded in the earlier baseline run: 0.065094 seconds
 
 ## 2. Repeatability Experiment
 
@@ -65,16 +66,20 @@ functional test failed, while the four unaffected firmware tests
 passed. The host-side transcript validator accepted each
 structurally valid transcript.
 
-The baseline BUG=0 run passed all five firmware tests and all seven
-host-side validator tests, for 12 passed tests.
+The baseline BUG=0 run passed all five firmware tests (5 passed
+in 0.10 seconds). The seven host-side validator tests passed in a
+separate run (7 passed in 0.04 seconds). These were separate runs,
+not one combined 12-test run.
 
 The five historical defect captures from v1.0.0 remain separate.
 The new experiment was performed in the current working tree and
 does not retroactively change historical v1.0.0 or v1.0.1 releases.
 
-Two earlier unsuccessful injection attempts are excluded:
-the UART control-register disable attempt and BUG=7, which initialized
-the SysTick counter to one.
+The UART-disable investigation set UART_CTL to zero and produced
+TEST:uart:FAIL, although QEMU continued to display serial output.
+It is separate from the five seeded defects. BUG=7, which initialized
+the SysTick counter to one, was unsuccessful and is excluded from
+the 5/5 result. See `uart_disable_investigation.md`.
 
 See `seeded_defect_pytest_results.md` for the detailed run records
 and individual QEMU execution times.

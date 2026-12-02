@@ -48,9 +48,10 @@ This percentage applies only to the five specific seeded defects
 tested in this experiment. It is not a general mutation score and
 does not demonstrate detection of every possible firmware defect.
 
-The baseline BUG=0 configuration passed all five firmware tests.
-Seven host-side validator tests also passed, giving 12 passed
-tests in the combined baseline pytest run.
+The baseline BUG=0 configuration passed all five firmware tests
+in a fresh run (5 passed in 0.10 seconds). Seven host-side validator
+tests passed in a separate run (7 passed in 0.04 seconds). These
+were separate test runs, not one combined 12-test run.
 
 ## 3. Historical Results and Version Provenance
 
@@ -60,9 +61,12 @@ test harness. The 2026-12-02 experiment is a new working-tree
 experiment. It does not retroactively alter the v1.0.0 or v1.0.1
 tags, releases, or Zenodo records.
 
-Two earlier injection attempts were unsuccessful: the
-UART-control-register disable attempt and BUG=7, which initialized
-the SysTick counter to one. They are excluded from the 5/5 result.
+The UART-disable investigation set UART_CTL to zero and produced
+TEST:uart:FAIL, although QEMU continued to display serial output.
+This experiment is separate from the five seeded defects. BUG=7,
+which initialized the SysTick counter to one, was unsuccessful and
+is excluded from the 5/5 result. See
+results/uart_disable_investigation.md.
 
 ## 4. Interpretation and Limitations
 
